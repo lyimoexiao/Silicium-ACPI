@@ -37,13 +37,13 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
 
         //
         // Qualcomm TLMM GPIO controller (SM8650/SM8635).
-        // The in-box Windows qcgpio_i driver matches QCOMFFEB; QCOM060C is
-        // the compatible ID used by the Qualcomm WOA driver package.
+        // QCOM050D is the hardware ID; the in-box qcgpio_i driver matches
+        // QCOMFFEB as a compatible ID.
         //
         Device (GIO0)
         {
-            Name (_HID, "QCOMFFEB")
-            Name (_CID, "QCOM060C")
+            Name (_HID, "QCOM050D")
+            Name (_CID, "QCOMFFEB")
             Name (_UID, Zero)
             Name (_CCA, Zero)
 
@@ -71,8 +71,8 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
         //
         Device (I2C0)
         {
-            Name (_HID, "QCOMFFEA")
-            Name (_CID, "QCOM0610")
+            Name (_HID, "QCOM0511")
+            Name (_CID, "QCOMFFEA")
             Name (_UID, Zero)
             Name (_CCA, Zero)
 
@@ -97,8 +97,8 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
 
         Device (I2C3)
         {
-            Name (_HID, "QCOMFFEA")
-            Name (_CID, "QCOM0610")
+            Name (_HID, "QCOM0511")
+            Name (_CID, "QCOMFFEA")
             Name (_UID, 0x03)
             Name (_CCA, Zero)
 
@@ -123,8 +123,8 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
 
         Device (I2C8)
         {
-            Name (_HID, "QCOMFFEA")
-            Name (_CID, "QCOM0610")
+            Name (_HID, "QCOM0511")
+            Name (_CID, "QCOMFFEA")
             Name (_UID, 0x08)
             Name (_CCA, Zero)
 
@@ -149,8 +149,8 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
 
         Device (IC11)
         {
-            Name (_HID, "QCOMFFEA")
-            Name (_CID, "QCOM0610")
+            Name (_HID, "QCOM0511")
+            Name (_CID, "QCOMFFEA")
             Name (_UID, 0x0B)
             Name (_CCA, Zero)
 
@@ -175,8 +175,8 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
 
         Device (IC12)
         {
-            Name (_HID, "QCOMFFEA")
-            Name (_CID, "QCOM0610")
+            Name (_HID, "QCOM0511")
+            Name (_CID, "QCOMFFEA")
             Name (_UID, 0x0C)
             Name (_CCA, Zero)
 
@@ -201,12 +201,12 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
 
         //
         // QUPv3 GENI SPI controller for the Novatek NT36532E touch panel.
-        // QCOM060E lets the Qualcomm WOA qcspi driver bind.
+        // The Qualcomm WOA qcspi driver matches QCOM060E as a hardware ID.
         //
         Device (SPI4)
         {
-            Name (_HID, "QCOMFFEC")
-            Name (_CID, "QCOM060E")
+            Name (_HID, "QCOM060E")
+            Name (_CID, "QCOMFFEC")
             Name (_UID, 0x04)
             Name (_CCA, Zero)
 
@@ -234,8 +234,8 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
         //
         Device (URT5)
         {
-            Name (_HID, "QCOMFFED")
-            Name (_CID, "QCOM0616")
+            Name (_HID, "QCOM0616")
+            Name (_CID, "QCOMFFED")
             Name (_UID, 0x05)
             Name (_CCA, Zero)
 
