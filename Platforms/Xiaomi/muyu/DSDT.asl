@@ -34,6 +34,229 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
                 Name (_RMV, 0)
             }
         }
+
+        //
+        // Qualcomm TLMM GPIO controller (SM8650/SM8635).
+        // The in-box Windows qcgpio_i driver matches QCOMFFEB; QCOM060C is
+        // the compatible ID used by the Qualcomm WOA driver package.
+        //
+        Device (GIO0)
+        {
+            Name (_HID, "QCOMFFEB")
+            Name (_CID, "QCOM060C")
+            Name (_UID, Zero)
+            Name (_CCA, Zero)
+
+            Method (_CRS, 0, NotSerialized)
+            {
+                Name (RBUF, ResourceTemplate ()
+                {
+                    Memory32Fixed (ReadWrite, 0x0F100000, 0x00300000)
+                    Interrupt (ResourceConsumer, Level, ActiveHigh, Shared, ,, )
+                    {
+                        0x000000F0,
+                    }
+                })
+                Return (RBUF)
+            }
+
+            Method (_STA, 0, NotSerialized)
+            {
+                Return (0x0F)
+            }
+        }
+
+        //
+        // QUPv3 GENI I2C controllers used by muyu.
+        //
+        Device (I2C0)
+        {
+            Name (_HID, "QCOMFFEA")
+            Name (_CID, "QCOM0610")
+            Name (_UID, Zero)
+            Name (_CCA, Zero)
+
+            Method (_CRS, 0, NotSerialized)
+            {
+                Name (RBUF, ResourceTemplate ()
+                {
+                    Memory32Fixed (ReadWrite, 0x00A80000, 0x00004000)
+                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, )
+                    {
+                        0x00000181,
+                    }
+                })
+                Return (RBUF)
+            }
+
+            Method (_STA, 0, NotSerialized)
+            {
+                Return (0x0F)
+            }
+        }
+
+        Device (I2C3)
+        {
+            Name (_HID, "QCOMFFEA")
+            Name (_CID, "QCOM0610")
+            Name (_UID, 0x03)
+            Name (_CCA, Zero)
+
+            Method (_CRS, 0, NotSerialized)
+            {
+                Name (RBUF, ResourceTemplate ()
+                {
+                    Memory32Fixed (ReadWrite, 0x00A8C000, 0x00004000)
+                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, )
+                    {
+                        0x00000184,
+                    }
+                })
+                Return (RBUF)
+            }
+
+            Method (_STA, 0, NotSerialized)
+            {
+                Return (0x0F)
+            }
+        }
+
+        Device (I2C8)
+        {
+            Name (_HID, "QCOMFFEA")
+            Name (_CID, "QCOM0610")
+            Name (_UID, 0x08)
+            Name (_CCA, Zero)
+
+            Method (_CRS, 0, NotSerialized)
+            {
+                Name (RBUF, ResourceTemplate ()
+                {
+                    Memory32Fixed (ReadWrite, 0x00880000, 0x00004000)
+                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, )
+                    {
+                        0x00000195,
+                    }
+                })
+                Return (RBUF)
+            }
+
+            Method (_STA, 0, NotSerialized)
+            {
+                Return (0x0F)
+            }
+        }
+
+        Device (IC11)
+        {
+            Name (_HID, "QCOMFFEA")
+            Name (_CID, "QCOM0610")
+            Name (_UID, 0x0B)
+            Name (_CCA, Zero)
+
+            Method (_CRS, 0, NotSerialized)
+            {
+                Name (RBUF, ResourceTemplate ()
+                {
+                    Memory32Fixed (ReadWrite, 0x0088C000, 0x00004000)
+                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, )
+                    {
+                        0x00000269,
+                    }
+                })
+                Return (RBUF)
+            }
+
+            Method (_STA, 0, NotSerialized)
+            {
+                Return (0x0F)
+            }
+        }
+
+        Device (IC12)
+        {
+            Name (_HID, "QCOMFFEA")
+            Name (_CID, "QCOM0610")
+            Name (_UID, 0x0C)
+            Name (_CCA, Zero)
+
+            Method (_CRS, 0, NotSerialized)
+            {
+                Name (RBUF, ResourceTemplate ()
+                {
+                    Memory32Fixed (ReadWrite, 0x00890000, 0x00004000)
+                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, )
+                    {
+                        0x0000026A,
+                    }
+                })
+                Return (RBUF)
+            }
+
+            Method (_STA, 0, NotSerialized)
+            {
+                Return (0x0F)
+            }
+        }
+
+        //
+        // QUPv3 GENI SPI controller for the Novatek NT36532E touch panel.
+        // QCOM060E lets the Qualcomm WOA qcspi driver bind.
+        //
+        Device (SPI4)
+        {
+            Name (_HID, "QCOMFFEC")
+            Name (_CID, "QCOM060E")
+            Name (_UID, 0x04)
+            Name (_CCA, Zero)
+
+            Method (_CRS, 0, NotSerialized)
+            {
+                Name (RBUF, ResourceTemplate ()
+                {
+                    Memory32Fixed (ReadWrite, 0x00A90000, 0x00004000)
+                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, )
+                    {
+                        0x00000185,
+                    }
+                })
+                Return (RBUF)
+            }
+
+            Method (_STA, 0, NotSerialized)
+            {
+                Return (0x0F)
+            }
+        }
+
+        //
+        // Debug UART (QUPv3 SE5).
+        //
+        Device (URT5)
+        {
+            Name (_HID, "QCOMFFED")
+            Name (_CID, "QCOM0616")
+            Name (_UID, 0x05)
+            Name (_CCA, Zero)
+
+            Method (_CRS, 0, NotSerialized)
+            {
+                Name (RBUF, ResourceTemplate ()
+                {
+                    Memory32Fixed (ReadWrite, 0x00A94000, 0x00004000)
+                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, )
+                    {
+                        0x00000186,
+                    }
+                })
+                Return (RBUF)
+            }
+
+            Method (_STA, 0, NotSerialized)
+            {
+                Return (0x0F)
+            }
+        }
 		
         Device (CPU0)
         {
