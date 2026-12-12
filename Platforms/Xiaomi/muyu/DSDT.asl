@@ -224,10 +224,6 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
                 Name (_HID, "NTTS3653")
                 Name (_UID, Zero)
                 Name (_DDN, "Novatek NT36532 SPI touchscreen")
-                Name (_DEP, Package (0x01)
-                {
-                    \_SB.GIO0
-                })
 
                 Name (_CRS, ResourceTemplate ()
                 {
@@ -236,12 +232,6 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
                         ClockPhaseFirst, "\\_SB.SPI4",
                         0x00, ResourceConsumer, , Exclusive,
                         )
-                    GpioInt (Edge, ActiveHigh, Exclusive, PullNone, 0x0000,
-                        "\\_SB.GIO0", 0x00, ResourceConsumer, ,
-                        )
-                        {
-                            0x0036
-                        }
                 })
             }
         }
