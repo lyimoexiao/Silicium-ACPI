@@ -199,6 +199,7 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
         {
             Name (_HID, "QCOM060E")
             Name (_UID, 0x04)
+            Name (_STR, Unicode ("QUP_1_SE_4"))
             Name (_CCA, Zero)
 
             Method (_CRS, 0, NotSerialized)
