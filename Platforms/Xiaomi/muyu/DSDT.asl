@@ -227,6 +227,32 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
             {
                 Return (0x0F)
             }
+
+            Device (TSC0)
+            {
+                Name (_HID, "NTTS3653")
+                Name (_UID, Zero)
+                Name (_DDN, "Novatek NT36532 SPI touchscreen")
+                Name (_DEP, Package (0x01)
+                {
+                    \_SB.GIO0
+                })
+
+                Name (_CRS, ResourceTemplate ()
+                {
+                    SpiSerialBusV2 (0x0000, PolarityLow, FourWireMode, 0x08,
+                        ControllerInitiated, 0x0124F800, ClockPolarityLow,
+                        ClockPhaseFirst, "\\_SB.SPI4",
+                        0x00, ResourceConsumer, , Exclusive,
+                        )
+                    GpioInt (Edge, ActiveHigh, Exclusive, PullNone, 0x0000,
+                        "\\_SB.GIO0", 0x00, ResourceConsumer, ,
+                        )
+                        {
+                            0x0036
+                        }
+                })
+            }
         }
 
         //
@@ -373,7 +399,11 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
 		Device (URS0)
 		{
 			Name (_HID, "QCOM0497")  // _HID: Hardware ID
-			Name (_CID, "PNP0CA1")  // _CID: Compatible ID
+			Name (_CID, Package (0x02)  // _CID: Compatible ID
+			{
+				"PNP0CA1",
+				"QCOMFFE1"
+			})
 			Alias (PSUB, _SUB)
 			Name (_UID, Zero)  // _UID: Unique ID
 			Name (_CCA, Zero)  // _CCA: Cache Coherency Attribute
@@ -381,7 +411,7 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
 			{
 				Memory32Fixed (ReadWrite,
 					0x0A600000,         // Address Base
-					0x000FFFFF,         // Address Length
+					0x00100000,         // Address Length
 					)
 			})
 			Device (USB0)
@@ -435,7 +465,7 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
 					}
 					Interrupt (ResourceConsumer, Level, ActiveHigh, SharedAndWake, ,, )
 					{
-						0x000000A3,
+						0x000000A2,
 					}
 					Interrupt (ResourceConsumer, Level, ActiveHigh, SharedAndWake, ,, )
 					{
@@ -453,6 +483,54 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
 				Method (_STA, 0, NotSerialized)  // _STA: Status
 				{
 					Return (0x0F)
+				}
+
+				Device (RHUB)
+				{
+					Name (_ADR, Zero)  // _ADR: Address
+
+					Device (PRT1)
+					{
+						Name (_ADR, One)  // _ADR: Address
+						Name (_UPC, Package (0x04)  // _UPC: USB Port Capabilities
+						{
+							One,
+							0x09,
+							Zero,
+							Zero
+						})
+						Name (_PLD, Package (0x01)  // _PLD: Physical Location of Device
+						{
+							ToPLD (
+								PLD_Revision           = 0x2,
+								PLD_IgnoreColor        = 0x1,
+								PLD_Red                = 0x0,
+								PLD_Green              = 0x0,
+								PLD_Blue               = 0x0,
+								PLD_Width              = 0x0,
+								PLD_Height             = 0x0,
+								PLD_UserVisible        = 0x1,
+								PLD_Dock               = 0x0,
+								PLD_Lid                = 0x0,
+								PLD_Panel              = "BACK",
+								PLD_VerticalPosition   = "CENTER",
+								PLD_HorizontalPosition = "LEFT",
+								PLD_Shape              = "VERTICALRECTANGLE",
+								PLD_GroupOrientation   = 0x0,
+								PLD_GroupToken         = 0x0,
+								PLD_GroupPosition      = 0x0,
+								PLD_Bay                = 0x0,
+								PLD_Ejectable          = 0x0,
+								PLD_EjectRequired      = 0x0,
+								PLD_CabinetNumber      = 0x0,
+								PLD_CardCageNumber     = 0x0,
+								PLD_Reference          = 0x0,
+								PLD_Rotation           = 0x0,
+								PLD_Order              = 0x0,
+								PLD_VerticalOffset     = 0xFFFF,
+								PLD_HorizontalOffset   = 0xFFFF)
+						})
+					}
 				}
 
 				Method (DPM0, 1, NotSerialized)
@@ -601,7 +679,7 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
 					}
 					Interrupt (ResourceConsumer, Level, ActiveHigh, SharedAndWake, ,, )
 					{
-						0x000000A3,
+						0x000000A2,
 					}
 				})
 				Method (CCVL, 0, NotSerialized)
