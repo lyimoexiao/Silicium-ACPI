@@ -37,13 +37,10 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
 
         //
         // Qualcomm TLMM GPIO controller (SM8650/SM8635).
-        // QCOM050D is the hardware ID; the in-box qcgpio_i driver matches
-        // QCOMFFEB as a compatible ID.
         //
         Device (GIO0)
         {
             Name (_HID, "QCOM050D")
-            Name (_CID, "QCOMFFEB")
             Name (_UID, Zero)
             Name (_CCA, Zero)
 
@@ -72,7 +69,6 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
         Device (I2C0)
         {
             Name (_HID, "QCOM0511")
-            Name (_CID, "QCOMFFEA")
             Name (_UID, Zero)
             Name (_CCA, Zero)
 
@@ -98,7 +94,6 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
         Device (I2C3)
         {
             Name (_HID, "QCOM0511")
-            Name (_CID, "QCOMFFEA")
             Name (_UID, 0x03)
             Name (_CCA, Zero)
 
@@ -124,7 +119,6 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
         Device (I2C8)
         {
             Name (_HID, "QCOM0511")
-            Name (_CID, "QCOMFFEA")
             Name (_UID, 0x08)
             Name (_CCA, Zero)
 
@@ -150,7 +144,6 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
         Device (IC11)
         {
             Name (_HID, "QCOM0511")
-            Name (_CID, "QCOMFFEA")
             Name (_UID, 0x0B)
             Name (_CCA, Zero)
 
@@ -176,7 +169,6 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
         Device (IC12)
         {
             Name (_HID, "QCOM0511")
-            Name (_CID, "QCOMFFEA")
             Name (_UID, 0x0C)
             Name (_CCA, Zero)
 
@@ -206,7 +198,6 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
         Device (SPI4)
         {
             Name (_HID, "QCOM060E")
-            Name (_CID, "QCOMFFEC")
             Name (_UID, 0x04)
             Name (_CCA, Zero)
 
@@ -399,11 +390,7 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
 		Device (URS0)
 		{
 			Name (_HID, "QCOM0497")  // _HID: Hardware ID
-			Name (_CID, Package (0x02)  // _CID: Compatible ID
-			{
-				"PNP0CA1",
-				"QCOMFFE1"
-			})
+			Name (_CID, "PNP0CA1")  // _CID: Compatible ID
 			Alias (PSUB, _SUB)
 			Name (_UID, Zero)  // _UID: Unique ID
 			Name (_CCA, Zero)  // _CCA: Cache Coherency Attribute
