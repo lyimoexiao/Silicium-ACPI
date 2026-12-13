@@ -1,9 +1,88 @@
-DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
+DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 4)
 {
     Scope (\_SB)
     {
         Name (PSUB, "MTP08635")
         Name (EMUL, 0xFFFFFFFF)
+
+        Device (GPU0)
+        {
+            Name (_HID, "MYUG0735")
+            Name (_UID, Zero)
+            Name (_CCA, Zero)
+            Name (_DDN, "muyu Adreno 735")
+            Name (_CRS, ResourceTemplate ()
+            {
+                Memory32Fixed (ReadWrite, 0x03D00000, 0x00040000)
+                Memory32Fixed (ReadWrite, 0x03D50000, 0x00010000)
+                Memory32Fixed (ReadWrite, 0x03D6A000, 0x00026000)
+                Memory32Fixed (ReadWrite, 0x03D90000, 0x0000A000)
+                Memory32Fixed (ReadWrite, 0x03D9E000, 0x00001000)
+                Memory32Fixed (ReadWrite, 0x03DA0000, 0x00040000)
+                Memory32Fixed (ReadWrite, 0x03DE8000, 0x00001000)
+                Memory32Fixed (ReadWrite, 0x0B280000, 0x00010000)
+                Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive) { 0x014C }
+                Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive) { 0x0073 }
+            })
+        }
+
+        Device (ADSP)
+        {
+            Name (_HID, "MYUA0001")
+            Name (_UID, Zero)
+            Name (_CCA, Zero)
+            Name (_STA, 0x0F)
+            Name (_CRS, ResourceTemplate ()
+            {
+                Memory32Fixed (ReadOnly, 0x81D00000, 0x00200000)
+            })
+        }
+
+        Device (MPWR)
+        {
+            Name (_HID, "MYUP0001")
+            Name (_UID, Zero)
+            Name (_CCA, Zero)
+            Name (_CRS, ResourceTemplate ()
+            {
+                Memory32Fixed (ReadOnly, 0x0C400000, 0x00003000)
+                Memory32Fixed (ReadWrite, 0x0C440000, 0x00008000)
+            })
+        }
+
+        Device (AWID)
+        {
+            Name (_HID, "MYUM0001")
+            Name (_UID, Zero)
+            Name (_CCA, Zero)
+            Name (_DDN, "muyu AW88261 identity diagnostics")
+            Name (_DEP, Package () { \_SB.IC11 })
+            Name (_CRS, ResourceTemplate ()
+            {
+                I2cSerialBusV2 (0x0034, ControllerInitiated, 400000, AddressingMode7Bit,
+                                "\\_SB.IC11", 0, ResourceConsumer, , Exclusive)
+                I2cSerialBusV2 (0x0035, ControllerInitiated, 400000, AddressingMode7Bit,
+                                "\\_SB.IC11", 0, ResourceConsumer, , Exclusive)
+                I2cSerialBusV2 (0x0036, ControllerInitiated, 400000, AddressingMode7Bit,
+                                "\\_SB.IC11", 0, ResourceConsumer, , Exclusive)
+                I2cSerialBusV2 (0x0037, ControllerInitiated, 400000, AddressingMode7Bit,
+                                "\\_SB.IC11", 0, ResourceConsumer, , Exclusive)
+            })
+        }
+
+        Device (MBLT)
+        {
+            Name (_HID, "MYUL0001")
+            Name (_UID, Zero)
+            Name (_DEP, Package () { \_SB.I2C0, \_SB.IC12 })
+            Name (_CRS, ResourceTemplate ()
+            {
+                I2cSerialBusV2 (0x0011, ControllerInitiated, 400000,
+                    AddressingMode7Bit, "\\_SB.I2C0", 0, ResourceConsumer, , Exclusive)
+                I2cSerialBusV2 (0x0011, ControllerInitiated, 400000,
+                    AddressingMode7Bit, "\\_SB.IC12", 0, ResourceConsumer, , Exclusive)
+            })
+        }
 		
 		Device (UFS0)
         {
@@ -44,151 +123,160 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
             Name (_UID, Zero)
             Name (_CCA, Zero)
 
-            Method (_CRS, 0, NotSerialized)
+            Name (_CRS, ResourceTemplate ()
             {
-                Name (RBUF, ResourceTemplate ()
-                {
-                    Memory32Fixed (ReadWrite, 0x0F100000, 0x00300000)
-                    Interrupt (ResourceConsumer, Level, ActiveHigh, Shared, ,, )
-                    {
-                        0x000000F0,
-                    }
-                })
-                Return (RBUF)
-            }
+                Memory32Fixed (ReadWrite, 0x0F100000, 0x00300000)
+                Interrupt (ResourceConsumer, Level, ActiveHigh, Shared) { 0xF0 }
+            })
 
             Method (_STA, 0, NotSerialized)
             {
                 Return (0x0F)
             }
+        }
+
+        Device (HALL)
+        {
+            Name (_HID, "MYUH0001")
+            Name (_UID, Zero)
+            Name (_DDN, "Xiaomi Pad 7 Pro lid and tablet sensors")
+            Name (_DEP, Package () { \_SB.GIO0 })
+            Name (_CRS, ResourceTemplate ()
+            {
+                GpioIo (Shared, PullDefault, 0, 0, IoRestrictionInputOnly, "\\_SB.GIO0", 0, ResourceConsumer, ,) { 99 }
+                GpioIo (Shared, PullDefault, 0, 0, IoRestrictionInputOnly, "\\_SB.GIO0", 0, ResourceConsumer, ,) { 100 }
+            })
+        }
+
+        Device (TSEN)
+        {
+            Name (_HID, "MYUT0002")
+            Name (_UID, Zero)
+            Name (_CCA, Zero)
+            Name (_DDN, "SM8635 TSENS v2 thermal monitor")
+            Name (_CRS, ResourceTemplate ()
+            {
+                Memory32Fixed (ReadOnly, 0x0C228000, 0x01FF)
+                Memory32Fixed (ReadOnly, 0x0C222000, 0x01FF)
+                Memory32Fixed (ReadOnly, 0x0C229000, 0x01FF)
+                Memory32Fixed (ReadOnly, 0x0C223000, 0x01FF)
+                Memory32Fixed (ReadOnly, 0x0C22A000, 0x01FF)
+                Memory32Fixed (ReadOnly, 0x0C224000, 0x01FF)
+            })
         }
 
         //
         // QUPv3 GENI I2C controllers used by muyu.
         //
+        OperationRegion (Q0CB, SystemMemory, 0x00123000, 0x1C)
+        Field (Q0CB, DWordAcc, NoLock, Preserve)
+        {
+            Q0MA, 32, Q0SA, 32, Q0CO, 32, Offset (0x18), Q0CX, 32
+        }
+        OperationRegion (Q0VR, SystemMemory, 0x00152008, 0x04)
+        Field (Q0VR, DWordAcc, NoLock, Preserve) { Q0VT, 32 }
+        OperationRegion (Q1CB, SystemMemory, 0x00123150, 0x1C)
+        Field (Q1CB, DWordAcc, NoLock, Preserve)
+        {
+            Q1MA, 32, Q1SA, 32, Q1CO, 32, Offset (0x18), Q1CX, 32
+        }
+        OperationRegion (Q1VR, SystemMemory, 0x00152010, 0x04)
+        Field (Q1VR, DWordAcc, NoLock, Preserve) { Q1VT, 32 }
+        Method (Q0CK, 0, Serialized)
+        {
+            If ((Q0MA | Q0SA | Q0CO | Q0CX) & 0x80000000) { Return (Zero) }
+            Return (Q0VT)
+        }
+        Method (Q1CK, 0, Serialized)
+        {
+            If ((Q1MA | Q1SA | Q1CO | Q1CX) & 0x80000000) { Return (Zero) }
+            Return (Q1VT)
+        }
+
         Device (I2C0)
         {
-            Name (_HID, "QCOM0511")
+            Name (_HID, "MYUI0000")
             Name (_UID, Zero)
             Name (_CCA, Zero)
-
-            Method (_CRS, 0, NotSerialized)
+            Name (_DDN, "muyu QUP0 SE0 I2C KTZ8866 and WCD939x")
+            Name (_CRS, ResourceTemplate ()
             {
-                Name (RBUF, ResourceTemplate ()
-                {
-                    Memory32Fixed (ReadWrite, 0x00A80000, 0x00004000)
-                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, )
-                    {
-                        0x00000181,
-                    }
-                })
-                Return (RBUF)
-            }
-
-            Method (_STA, 0, NotSerialized)
-            {
-                Return (0x0F)
-            }
+                Memory32Fixed (ReadWrite, 0x00A80000, 0x00004000)
+                Memory32Fixed (ReadOnly,  0x00118004, 0x00000048)
+                Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive) { 0x181 }
+            })
+            Method (GCLK, 0, NotSerialized) { Return (\_SB.Q0CK ()) }
         }
 
         Device (I2C3)
         {
-            Name (_HID, "QCOM0511")
+            Name (_HID, "MYUI0003")
             Name (_UID, 0x03)
             Name (_CCA, Zero)
-
-            Method (_CRS, 0, NotSerialized)
+            Name (_DDN, "muyu QUP0 SE3 I2C diagnostics")
+            Name (_CRS, ResourceTemplate ()
             {
-                Name (RBUF, ResourceTemplate ()
+                Memory32Fixed (ReadWrite, 0x00A8C000, 0x00004000)
+                Memory32Fixed (ReadOnly,  0x00118284, 0x00000048)
+                Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive) { 0x184 }
+            })
+            Method (GCLK, 0, NotSerialized) { Return (\_SB.Q0CK ()) }
+            Device (NANO)
+            {
+                Name (_HID, "MYUK0001")
+                Name (_UID, Zero)
+                Name (_DDN, "muyu Nanosic 803 frame diagnostics")
+                Name (_CRS, ResourceTemplate ()
                 {
-                    Memory32Fixed (ReadWrite, 0x00A8C000, 0x00004000)
-                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, )
-                    {
-                        0x00000184,
-                    }
+                    I2cSerialBusV2 (0x004C, ControllerInitiated, 400000,
+                        AddressingMode7Bit, "\\_SB.I2C3", 0, ResourceConsumer, , Exclusive)
                 })
-                Return (RBUF)
-            }
-
-            Method (_STA, 0, NotSerialized)
-            {
-                Return (0x0F)
             }
         }
 
         Device (I2C8)
         {
-            Name (_HID, "QCOM0511")
+            Name (_HID, "MYUI0008")
             Name (_UID, 0x08)
             Name (_CCA, Zero)
-
-            Method (_CRS, 0, NotSerialized)
+            Name (_DDN, "muyu QUP1 SE0 I2C OV32D40 and EEPROM")
+            Name (_CRS, ResourceTemplate ()
             {
-                Name (RBUF, ResourceTemplate ()
-                {
-                    Memory32Fixed (ReadWrite, 0x00880000, 0x00004000)
-                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, )
-                    {
-                        0x00000195,
-                    }
-                })
-                Return (RBUF)
-            }
-
-            Method (_STA, 0, NotSerialized)
-            {
-                Return (0x0F)
-            }
+                Memory32Fixed (ReadWrite, 0x00880000, 0x00004000)
+                Memory32Fixed (ReadOnly,  0x0011E004, 0x00000048)
+                Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive) { 0x195 }
+            })
+            Method (GCLK, 0, NotSerialized) { Return (\_SB.Q1CK ()) }
         }
 
         Device (IC11)
         {
-            Name (_HID, "QCOM0511")
+            Name (_HID, "MYUI000B")
             Name (_UID, 0x0B)
             Name (_CCA, Zero)
-
-            Method (_CRS, 0, NotSerialized)
+            Name (_DDN, "muyu QUP1 SE3 I2C AW88261 x4")
+            Name (_CRS, ResourceTemplate ()
             {
-                Name (RBUF, ResourceTemplate ()
-                {
-                    Memory32Fixed (ReadWrite, 0x0088C000, 0x00004000)
-                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, )
-                    {
-                        0x00000269,
-                    }
-                })
-                Return (RBUF)
-            }
-
-            Method (_STA, 0, NotSerialized)
-            {
-                Return (0x0F)
-            }
+                Memory32Fixed (ReadWrite, 0x0088C000, 0x00004000)
+                Memory32Fixed (ReadOnly,  0x0011E3AC, 0x00000048)
+                Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive) { 0x269 }
+            })
+            Method (GCLK, 0, NotSerialized) { Return (\_SB.Q1CK ()) }
         }
 
         Device (IC12)
         {
-            Name (_HID, "QCOM0511")
+            Name (_HID, "MYUI000C")
             Name (_UID, 0x0C)
             Name (_CCA, Zero)
-
-            Method (_CRS, 0, NotSerialized)
+            Name (_DDN, "muyu QUP1 SE4 I2C KTZ8866 and FM19511")
+            Name (_CRS, ResourceTemplate ()
             {
-                Name (RBUF, ResourceTemplate ()
-                {
-                    Memory32Fixed (ReadWrite, 0x00890000, 0x00004000)
-                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, )
-                    {
-                        0x0000026A,
-                    }
-                })
-                Return (RBUF)
-            }
-
-            Method (_STA, 0, NotSerialized)
-            {
-                Return (0x0F)
-            }
+                Memory32Fixed (ReadWrite, 0x00890000, 0x00004000)
+                Memory32Fixed (ReadOnly,  0x0011E4E4, 0x00000048)
+                Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive) { 0x26A }
+            })
+            Method (GCLK, 0, NotSerialized) { Return (\_SB.Q1CK ()) }
         }
 
         //
@@ -202,18 +290,11 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
             Name (_STR, Unicode ("QUP_1_SE_4"))
             Name (_CCA, Zero)
 
-            Method (_CRS, 0, NotSerialized)
+            Name (_CRS, ResourceTemplate ()
             {
-                Name (RBUF, ResourceTemplate ()
-                {
-                    Memory32Fixed (ReadWrite, 0x00A90000, 0x00004000)
-                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, )
-                    {
-                        0x00000185,
-                    }
-                })
-                Return (RBUF)
-            }
+                Memory32Fixed (ReadWrite, 0x00A90000, 0x00004000)
+                Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive) { 0x185 }
+            })
 
             Method (_STA, 0, NotSerialized)
             {
@@ -240,6 +321,19 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
         //
         // Debug UART (QUPv3 SE5).
         //
+        Device (UR10)
+        {
+            Name (_HID, "MYUU0010")
+            Name (_UID, 0x0A)
+            Name (_CCA, Zero)
+            Name (_DDN, "SM8635 QUPv3 UART10 Bluetooth transport")
+            Name (_CRS, ResourceTemplate ()
+            {
+                Memory32Fixed (ReadWrite, 0x00888000, 0x00004000)
+                Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive) { 0x0268 }
+            })
+        }
+
         Device (URT5)
         {
             Name (_HID, "QCOM0616")
@@ -247,18 +341,11 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
             Name (_UID, 0x05)
             Name (_CCA, Zero)
 
-            Method (_CRS, 0, NotSerialized)
+            Name (_CRS, ResourceTemplate ()
             {
-                Name (RBUF, ResourceTemplate ()
-                {
-                    Memory32Fixed (ReadWrite, 0x00A94000, 0x00004000)
-                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, )
-                    {
-                        0x00000186,
-                    }
-                })
-                Return (RBUF)
-            }
+                Memory32Fixed (ReadWrite, 0x00A94000, 0x00004000)
+                Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive) { 0x186 }
+            })
 
             Method (_STA, 0, NotSerialized)
             {
@@ -395,7 +482,45 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
 			Device (USB0)
 			{
 				Name (_ADR, Zero)  // _ADR: Address
-				Name (_S0W, 0x03)  // _S0W: S0 Device Wake State
+				Name (_S0W, Zero)
+				OperationRegion (DWC3, SystemMemory, 0x0A60C100, 0x0200)
+				Field (DWC3, DWordAcc, NoLock, Preserve)
+				{
+					Offset (0x10),
+					GCTL, 32,
+					Offset (0x100),
+					GU2P, 32,
+					Offset (0x1C0),
+					GU3P, 32
+				}
+
+				Method (HRES, 0, Serialized)
+				{
+					Local0 = GCTL
+					If ((Local0 & 0x3800) != 0x1000)
+					{
+						Return (One)
+					}
+					Local1 = GU2P
+					Local2 = GU3P
+					If (((Local1 | Local2) & 0x80000000) != Zero)
+					{
+						Return (One)
+					}
+					If ((GCTL != Local0) || (GU2P != Local1) || (GU3P != Local2))
+					{
+						Return (One)
+					}
+					If ((Local0 & 0x05) != 0x05) { GCTL = Local0 | 0x05 }
+					If (Local1 & 0x0140) { GU2P = Local1 & 0xFFFFFEBF }
+					If ((Local2 & 0x08000400) != 0x08000400) { GU3P = Local2 | 0x08000400 }
+					If (((GCTL & 0x3805) != 0x1005) || (GU2P & 0x80000140) ||
+					    ((GU3P & 0x88000400) != 0x08000400))
+					{
+						Return (One)
+					}
+					Return (Zero)
+				}
 				Name (_PLD, Package (0x01)  // _PLD: Physical Location of Device
 				{
 					ToPLD (
@@ -467,8 +592,26 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
 				{
 					Name (_ADR, Zero)  // _ADR: Address
 
+					Method (ULPM, 3, NotSerialized)
+					{
+						If (Arg0 == ToUUID ("ce2ee385-00e6-48cb-9f05-2edb927c4899"))
+						{
+							If (Arg2 == Zero)
+							{
+								If (Arg1 == Zero) { Return (Buffer () { 0x21 }) }
+								Return (Buffer () { 0x01 })
+							}
+							If ((Arg1 == Zero) && (Arg2 == 0x05)) { Return (One) }
+						}
+						Return (Buffer () { 0x00 })
+					}
+
 					Device (PRT1)
 					{
+						Method (_DSM, 4, Serialized)
+						{
+							Return (^^ULPM (Arg0, Arg1, Arg2))
+						}
 						Name (_ADR, One)  // _ADR: Address
 						Name (_UPC, Package (0x04)  // _UPC: USB Port Capabilities
 						{
@@ -509,6 +652,17 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
 								PLD_HorizontalOffset   = 0xFFFF)
 						})
 					}
+
+					Device (PRT2)
+					{
+						Name (_ADR, 0x02)
+						Name (_UPC, Package () { One, 0x09, Zero, Zero })
+						Method (_PLD, 0, NotSerialized) { Return (\_SB.URS0.USB0.RHUB.PRT1._PLD) }
+						Method (_DSM, 4, Serialized)
+						{
+							Return (^^ULPM (Arg0, Arg1, Arg2))
+						}
+					}
 				}
 
 				Method (DPM0, 1, NotSerialized)
@@ -528,81 +682,23 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
 
 				Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
 				{
-					Switch (ToBuffer (Arg0))
+					If (Arg0 == ToUUID ("ce2ee385-00e6-48cb-9f05-2edb927c4899"))
 					{
-						Case (ToUUID ("ce2ee385-00e6-48cb-9f05-2edb927c4899") /* USB Controller */){                            Switch (ToInteger (Arg2))
-							{
-								Case (Zero)
-								{
-									Switch (ToInteger (Arg1))
-									{
-										Case (Zero)
-										{
-											Return (Buffer (One)
-											{
-												 0x1D                                             // .
-											})
-											Break
-										}
-										Default
-										{
-											Return (Buffer (One)
-											{
-												 0x01                                             // .
-											})
-											Break
-										}
-
-									}
-
-									Return (Buffer (One)
-									{
-										 0x00                                             // .
-									})
-									Break
-								}
-								Case (0x02)
-								{
-									Return (Zero)
-									Break
-								}
-								Case (0x03)
-								{
-									Return (Zero)
-									Break
-								}
-								Case (0x04)
-								{
-									Return (0x02)
-									Break
-								}
-								Default
-								{
-									Return (Buffer (One)
-									{
-										 0x00                                             // .
-									})
-									Break
-								}
-
-							}
-						}
-						Default
+						If (Arg2 == Zero)
 						{
-							Return (Buffer (One)
-							{
-								 0x00                                             // .
-							})
-							Break
+							If (Arg1 == Zero) { Return (Buffer () { 0x1F }) }
+							Return (Buffer () { 0x01 })
 						}
-
+						If ((Arg1 == Zero) && (Arg2 == One)) { Return (HRES ()) }
+						If ((Arg2 == 0x02) || (Arg2 == 0x03)) { Return (Zero) }
+						If (Arg2 == 0x04) { Return (0x02) }
 					}
+					Return (Buffer () { 0x00 })
 				}
 
 				Method (PHYC, 0, NotSerialized)
 				{
-					Name (CFG0, Package (0x00){})
-					Return (CFG0) /* \_SB_.URS0.USB0.PHYC.CFG0 */
+					Return (Package () {})
 				}
 			}
 
@@ -667,118 +763,26 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 3)
 
 				Method (_DSM, 4, Serialized)  // _DSM: Device-Specific Method
 				{
-					Switch (ToBuffer (Arg0))
+					Local0 = (Arg0 == ToUUID ("fe56cfeb-49d5-4378-a8a2-2978dbe54ad2"))
+					If (Local0 || (Arg0 == ToUUID ("18de299f-9476-4fc9-b43b-8aeb713ed751")))
 					{
-						Case (ToUUID ("fe56cfeb-49d5-4378-a8a2-2978dbe54ad2") /* Unknown UUID */){                            Switch (ToInteger (Arg2))
-							{
-								Case (Zero)
-								{
-									Switch (ToInteger (Arg1))
-									{
-										Case (Zero)
-										{
-											Return (Buffer (One)
-											{
-												 0x03                                             // .
-											})
-											Break
-										}
-										Default
-										{
-											Return (Buffer (One)
-											{
-												 0x01                                             // .
-											})
-											Break
-										}
-
-									}
-
-									Return (Buffer (One)
-									{
-										 0x00                                             // .
-									})
-									Break
-								}
-								Case (One)
-								{
-									Return (0x20)
-									Break
-								}
-								Default
-								{
-									Return (Buffer (One)
-									{
-										 0x00                                             // .
-									})
-									Break
-								}
-
-							}
-						}
-						Case (ToUUID ("18de299f-9476-4fc9-b43b-8aeb713ed751") /* Unknown UUID */){                            Switch (ToInteger (Arg2))
-							{
-								Case (Zero)
-								{
-									Switch (ToInteger (Arg1))
-									{
-										Case (Zero)
-										{
-											Return (Buffer (One)
-											{
-												 0x03                                             // .
-											})
-											Break
-										}
-										Default
-										{
-											Return (Buffer (One)
-											{
-												 0x01                                             // .
-											})
-											Break
-										}
-
-									}
-
-									Return (Buffer (One)
-									{
-										 0x00                                             // .
-									})
-									Break
-								}
-								Case (One)
-								{
-									Return (0x39)
-									Break
-								}
-								Default
-								{
-									Return (Buffer (One)
-									{
-										 0x00                                             // .
-									})
-									Break
-								}
-
-							}
-						}
-						Default
+						If (Arg2 == Zero)
 						{
-							Return (Buffer (One)
-							{
-								 0x00                                             // .
-							})
-							Break
+							If (Arg1 == Zero) { Return (Buffer () { 0x03 }) }
+							Return (Buffer () { 0x01 })
 						}
-
+						If (Arg2 == One)
+						{
+							If (Local0) { Return (0x20) }
+							Return (0x39)
+						}
 					}
+					Return (Buffer () { 0x00 })
 				}
 
 				Method (PHYC, 0, NotSerialized)
 				{
-					Name (CFG0, Package (0x00){})
-					Return (CFG0) /* \_SB_.URS0.UFN0.PHYC.CFG0 */
+					Return (Package () {})
 				}
 			}
 		}
