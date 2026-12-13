@@ -179,6 +179,93 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 4)
         }
 
         //
+        // SM8635 PCIe0 root complex and the WCN7850 Wi-Fi 7 endpoint.
+        //
+        // ECAM is deliberately not placed in _CRS.  ACPI describes ECAM with
+        // MCFG; listing it here would make Windows treat it as an assignable
+        // PCI MMIO window.  EFI programs iATU CFG0 as a linear ECAM for bus
+        // 0..1 at 0x60100000 with 1 MiB per bus, and MCFG.aml describes the
+        // same range.  See Resources/Drivers/muyu-radio/PCIE.md.
+        //
+        Device (PCI0)
+        {
+            Name (_HID, "PNP0A08")
+            Name (_CID, "PNP0A03")
+            Name (_UID, Zero)
+            Name (_SEG, Zero)
+            Name (_BBN, Zero)
+            Name (_CCA, One)
+            Name (_DDN, "SM8635 PCIe0 root complex")
+            Name (_DEP, Package () { \_SB.MPWR, \_SB.GIO0 })
+
+            //
+            // INTx A..D are GIC SPI 149..152, i.e. ACPI GSIV 181..184
+            // (GSIV = SPI + 32).  MSI is the normal path for WCN7850 and is
+            // described by IORT.
+            //
+            Name (_PRT, Package ()
+            {
+                Package (0x04) { 0xFFFF, Zero, Zero, 0xB5 },
+                Package (0x04) { 0xFFFF, One,  Zero, 0xB6 },
+                Package (0x04) { 0xFFFF, 0x02, Zero, 0xB7 },
+                Package (0x04) { 0xFFFF, 0x03, Zero, 0xB8 }
+            })
+
+            Method (_CRS, 0, NotSerialized)
+            {
+                Name (RBUF, ResourceTemplate ()
+                {
+                    Memory32Fixed (ReadWrite, 0x60300000, 0x03D00000)
+                    // RC0 global interrupt: GIC SPI 140 -> GSIV 172.
+                    Interrupt (ResourceConsumer, Level, ActiveHigh, Shared) { 0xAC }
+                    WordBusNumber (ResourceProducer, MinFixed, MaxFixed, PosDecode,
+                        0x0000, 0x0000, 0x0001, 0x0000, 0x0002, ,, )
+                })
+                Return (RBUF)
+            }
+
+            Method (_STA, 0, NotSerialized) { Return (0x0F) }
+
+            //
+            // Root port 00:00.0.  The WCN7850 sits at 01:00.0.
+            //
+            Device (RP0)
+            {
+                Name (_ADR, Zero)
+                Name (_DDN, "PCIe0 root port 00:00.0")
+
+                Name (_PRT, Package ()
+                {
+                    Package (0x04) { Zero, Zero, Zero, 0xB5 },
+                    Package (0x04) { Zero, One,  Zero, 0xB6 },
+                    Package (0x04) { Zero, 0x02, Zero, 0xB7 },
+                    Package (0x04) { Zero, 0x03, Zero, 0xB8 }
+                })
+
+                Device (WLAN)
+                {
+                    Name (_ADR, Zero)
+                    Name (_DDN, "Qualcomm WCN7850 Wi-Fi 7 17CB:1107")
+                    //
+                    // The Windows Qualcomm package matches the PCI-generated
+                    // hardware ID PCI\VEN_17CB&DEV_1107.  A PCI child must use
+                    // _ADR and must not also carry _HID, so the identity is
+                    // exposed through _DDN; PCI enumeration remains the
+                    // authoritative source of the device ID.
+                    //
+                    Name (_STA, 0x0F)
+                    //
+                    // WLAN_EN is TLMM GPIO 35 and BT_EN is GPIO 156, and the
+                    // PMIC rails are documented in PCIE.md.  No ACPI power
+                    // resource or GPIO consumer is claimed here because the
+                    // Windows driver contract for those rails is not proven;
+                    // EFI/board power sequencing must own them until then.
+                    //
+                }
+            }
+        }
+
+        //
         // QUPv3 GENI I2C controllers used by muyu.
         //
         OperationRegion (Q0CB, SystemMemory, 0x00123000, 0x1C)

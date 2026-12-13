@@ -12,4 +12,6 @@
   ASL|DSDT.aml
   ASL|Palawan/FACP.aml
   ASL|Palawan/GTDT.aml
+  ASL|IORT.aml
+  ASL|MCFG.aml
   ASL|Palawan/PPTT.aml

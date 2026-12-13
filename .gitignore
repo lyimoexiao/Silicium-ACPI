@@ -1,1 +1,2 @@
-*.pre
+*.dsl
+*.test.aml
