@@ -26,6 +26,19 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 4)
             })
         }
 
+        Device (DPU0)
+        {
+            Name (_HID, "MYUD0001")
+            Name (_UID, Zero)
+            Name (_CCA, Zero)
+            Name (_DDN, "muyu Qualcomm DPU dual DSI")
+            Name (_CRS, ResourceTemplate ()
+            {
+                Memory32Fixed (ReadOnly, 0x0AE01000, 0x00046000)
+                Memory32Fixed (ReadOnly, 0x0AF08000, 0x00002000)
+            })
+        }
+
         Device (ADSP)
         {
             Name (_HID, "MYUA0001")
@@ -184,12 +197,12 @@ DefinitionBlock ("DSDT.aml", "DSDT", 2, "QCOMM ", "SM8635 ", 4)
         Field (Q1VR, DWordAcc, NoLock, Preserve) { Q1VT, 32 }
         Method (Q0CK, 0, Serialized)
         {
-            If ((Q0MA | Q0SA | Q0CO | Q0CX) & 0x80000000) { Return (Zero) }
+            If ((Q0MA | Q0SA | Q0CO | Q0CX) & 0xD0000000) { Return (Zero) }
             Return (Q0VT)
         }
         Method (Q1CK, 0, Serialized)
         {
-            If ((Q1MA | Q1SA | Q1CO | Q1CX) & 0x80000000) { Return (Zero) }
+            If ((Q1MA | Q1SA | Q1CO | Q1CX) & 0xD0000000) { Return (Zero) }
             Return (Q1VT)
         }
 
